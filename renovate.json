@@ -1,6 +1,49 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "local>duplabe/renovate-config"
-  ]
+    "config:recommended",
+    "group:allNonMajor"
+  ],
+  "reviewers": [
+    "duplabe"
+  ],
+  "assignees": [
+    "duplabe"
+  ],
+  "assignAutomerge": true,
+  "addLabels": [
+    "renovate"
+  ],
+  "packageRules": [
+    {
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "automerge": true
+    },
+    {
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "automerge": true
+    },
+    {
+      "matchUpdateTypes": [
+        "digest",
+        "pin"
+      ],
+      "minimumReleaseAge": null
+    }
+  ],
+  "lockFileMaintenance": {
+    "enabled": true,
+    "automerge": true
+  },
+  "platformAutomerge": true,
+  "minimumReleaseAge": "14 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "ignoreTests": true
 }
